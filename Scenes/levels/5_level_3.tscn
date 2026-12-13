@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://25db14pfisbf" path="res://scripts/lvl3/Level3.gd" id="1_1e4j7"]
 [ext_resource type="PackedScene" uid="uid://cc7iinlt2un0" path="res://Scenes/player.tscn" id="2_ddse1"]
 [ext_resource type="Script" uid="uid://s5xfw57e2pf5" path="res://scripts/lvl1/Lv1_cam.gd" id="3_jmekw"]
+[ext_resource type="AudioStream" uid="uid://6rd27g7milcl" path="res://assets/audio/Level 1 theme.mp3" id="3_wxj3v"]
 [ext_resource type="Texture2D" uid="uid://o47urbmvqx3l" path="res://assets/placeholder/building.png" id="4_wxj3v"]
 [ext_resource type="Texture2D" uid="uid://dp8q48vijswad" path="res://assets/placeholder/building_tile.png" id="5_2vbsr"]
 [ext_resource type="Texture2D" uid="uid://cmy1478n7acd1" path="res://assets/tileset/building.png" id="6_ddse1"]
 [ext_resource type="FontFile" uid="uid://chegjvgiwq0fj" path="res://assets/moonhouse.ttf" id="6_j5pnl"]
+[ext_resource type="Shader" uid="uid://ervuwaspxxe5" path="res://Resources/growing_and_not.tres" id="9_2vbsr"]
+[ext_resource type="Texture2D" uid="uid://rwjrk34e01aq" path="res://assets/portal.png" id="10_j5pnl"]
+[ext_resource type="Texture2D" uid="uid://66lee5qt7v4v" path="res://assets/wind.png" id="11_j5pnl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bgv28"]
 texture = ExtResource("4_wxj3v")
@@ -81,6 +85,13 @@ size = Vector2(26566, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1y20"]
 size = Vector2(119, 507)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6yhq1"]
+radius = 37.0
+height = 128.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_egr2w"]
+shader = ExtResource("9_2vbsr")
+
 [node name="Level 3" type="Node2D" unique_id=1301768454]
 script = ExtResource("1_1e4j7")
 level_speed = 1000
@@ -89,6 +100,12 @@ level_max_speed = 4000
 [node name="Player" parent="." unique_id=1306306869 instance=ExtResource("2_ddse1")]
 position = Vector2(0, -156)
 collision_mask = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player" unique_id=1045845843]
+stream = ExtResource("3_wxj3v")
+autoplay = true
+max_distance = 50000.0
+attenuation = 1e-05
 
 [node name="Main Cam" type="Camera2D" parent="." unique_id=353089896]
 position = Vector2(0, -156)
@@ -103,7 +120,7 @@ metadata/_edit_lock_ = true
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1291836981]
 scale = Vector2(0.5, 0.5)
-tile_map_data = PackedByteArray("AAAAAAAAAgAAAAEAAAACAAAAAgAAAAAAAAADAAAAAgACAAAAAAD//wAAAgAAAAAAAAD+////AgAAAAEAAAD+/wAAAgADAAAAAAD+//3/AgADAAAAAAD+//7/AgAAAAAAAAAIAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAALAAAAAgAAAAEAAAANAAAAAgACAAAAAAAPAAAAAgADAAAAAAARAAAAAgABAAAAAAATAAAAAgABAAAAAAAUAAAAAgABAAAAAAAUAP//AgAAAAIAAAAVAP7/AgABAAIAAAAWAP3/AgAAAAIAAAAVAAAAAgAAAAAAAAAWAAAAAgACAAEAAAAWAP//AgACAAAAAAAWAP7/AgAAAAAAAAAVAP//AgAAAAAAAAAcAP3/AgACAAEAAAAcAP7/AgACAAAAAAAcAP//AgADAAAAAAAcAAAAAgAAAAAAAAAbAPz/AgAAAAAAAAAaAPz/AgADAAAAAAAZAPz/AgABAAEAAAAeAPz/AgAAAAAAAAAdAPz/AgADAAAAAAAcAPz/AgAAAAAAAAAhAPz/AgABAAEAAAAiAPz/AgAAAAAAAAAlAPz/AgAAAAEAAAAmAPz/AgAAAAAAAAApAPz/AgABAAEAAAAqAPz/AgABAAAAAAAuAPz/AgACAAEAAAAvAPz/AgAAAAAAAAAwAPz/AgABAAAAAAA0APz/AgAAAAAAAAA1APz/AgACAAAAAAA2APz/AgACAAAAAAA6APz/AgABAAAAAAA7APz/AgABAAAAAAA8APz/AgAAAAAAAAA9APz/AgAAAAAAAABCAPz/AgACAAEAAABHAPz/AgACAAEAAABLAPz/AgAAAAEAAABQAPz/AgAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAgAAAAEAAAACAAAAAgAAAAAAAAADAAAAAgACAAAAAAD//wAAAgAAAAAAAAD+////AgAAAAEAAAD+/wAAAgADAAAAAAD+//3/AgADAAAAAAD+//7/AgAAAAAAAAAIAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAALAAAAAgAAAAEAAAANAAAAAgACAAAAAAAPAAAAAgADAAAAAAARAAAAAgABAAAAAAATAAAAAgABAAAAAAAUAAAAAgABAAAAAAAUAP//AgAAAAIAAAAVAP7/AgABAAIAAAAWAP3/AgAAAAIAAAAVAAAAAgAAAAAAAAAWAAAAAgACAAEAAAAWAP//AgACAAAAAAAWAP7/AgAAAAAAAAAVAP//AgAAAAAAAAAcAP3/AgACAAEAAAAcAP7/AgACAAAAAAAcAP//AgADAAAAAAAcAAAAAgAAAAAAAAAbAPz/AgAAAAAAAAAaAPz/AgADAAAAAAAZAPz/AgABAAEAAAAeAPz/AgAAAAAAAAAdAPz/AgADAAAAAAAcAPz/AgAAAAAAAAAhAPz/AgABAAEAAAAiAPz/AgAAAAAAAAAlAPz/AgAAAAEAAAAmAPz/AgAAAAAAAAApAPz/AgABAAEAAAAqAPz/AgABAAAAAAAuAPz/AgACAAEAAAAvAPz/AgAAAAAAAAAwAPz/AgABAAAAAAA0APz/AgAAAAAAAAA1APz/AgACAAAAAAA2APz/AgACAAAAAAA6APz/AgABAAAAAAA7APz/AgABAAAAAAA8APz/AgAAAAAAAAA9APz/AgAAAAAAAABCAPz/AgACAAEAAABHAPz/AgACAAEAAABLAPz/AgAAAAEAAABQAPz/AgAAAAAAAABRAPz/AgAAAAEAAAA=")
 tile_set = SubResource("TileSet_aia5s")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2082153998]
@@ -149,5 +166,36 @@ position = Vector2(-49.5, -243.5)
 shape = SubResource("RectangleShape2D_n1y20")
 debug_color = Color(0.934397, 0.2535234, 0.10958753, 0.41960785)
 
+[node name="Ending" type="Area2D" parent="." unique_id=560122483]
+position = Vector2(40846, -2094)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ending" unique_id=722594949]
+shape = SubResource("CapsuleShape2D_6yhq1")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Ending" unique_id=597886429]
+material = SubResource("ShaderMaterial_egr2w")
+scale = Vector2(0.595, 0.595)
+texture = ExtResource("10_j5pnl")
+
+[node name="Wind" type="Sprite2D" parent="." unique_id=1513159716]
+position = Vector2(12191, -1758)
+rotation = 1.5707964
+scale = Vector2(1.9300708, 1.0354097)
+texture = ExtResource("11_j5pnl")
+hframes = 2
+vframes = 4
+frame = 4
+
+[node name="Wind2" type="Sprite2D" parent="." unique_id=1945421153]
+position = Vector2(12239.001, -1701)
+rotation = 1.5707964
+scale = Vector2(1.9300708, 1.2479923)
+texture = ExtResource("11_j5pnl")
+hframes = 2
+vframes = 4
+frame = 4
+
 [connection signal="body_entered" from="death_Zone" to="." method="_on_death_zone_body_entered"]
 [connection signal="body_entered" from="Upperwind/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Ending" to="." method="_on_ending_body_entered"]

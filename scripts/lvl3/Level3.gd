@@ -56,3 +56,9 @@ func _on_death_zone_body_entered(_body: Node2D) -> void:
 func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 	body.velocity.y = -960
 	print("coucou")
+
+func level_end() -> void:
+	LoadScene.change_level(1)
+
+func _on_ending_body_entered(_body: Node2D) -> void:
+	level_end()

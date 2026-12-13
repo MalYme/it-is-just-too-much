@@ -16,7 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://cmy1478n7acd1" path="res://assets/tileset/building.png" id="10_fco00"]
 [ext_resource type="Shader" uid="uid://c75ipbvn5cpeu" path="res://Resources/light_blink.tres" id="11_ieou2"]
 [ext_resource type="FontFile" uid="uid://chegjvgiwq0fj" path="res://assets/moonhouse.ttf" id="12_fco00"]
+[ext_resource type="Shader" uid="uid://ervuwaspxxe5" path="res://Resources/growing_and_not.tres" id="12_ope4q"]
 [ext_resource type="Script" uid="uid://7ymywqhs44vn" path="res://scripts/lvl1/moving_car3.gd" id="12_wylpk"]
+[ext_resource type="Texture2D" uid="uid://rwjrk34e01aq" path="res://assets/portal.png" id="13_n5qme"]
 [ext_resource type="Texture2D" uid="uid://66lee5qt7v4v" path="res://assets/wind.png" id="17_8bit5"]
 [ext_resource type="Shader" uid="uid://dm6qrlxsjr4o5" path="res://Resources/wind.tres" id="18_fdfin"]
 
@@ -48,6 +50,9 @@ height = 208.43
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n1y20"]
 radius = 37.0
 height = 128.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_66myl"]
+shader = ExtResource("12_ope4q")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gkfo3"]
 shader = ExtResource("11_ieou2")
@@ -117,7 +122,7 @@ texture_region_size = Vector2i(200, 50)
 tile_size = Vector2i(200, 50)
 sources/0 = SubResource("TileSetAtlasSource_f8xxk")
 
-[node name="Level 1" type="Node2D" unique_id=305105666]
+[node name="Level 2" type="Node2D" unique_id=305105666]
 script = ExtResource("1_gklxw")
 level_jump_strenght = 4000
 
@@ -267,6 +272,11 @@ position = Vector2(-542, -20079)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Item/Ending" unique_id=253936392]
 shape = SubResource("CapsuleShape2D_n1y20")
 metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Item/Ending" unique_id=611500699]
+material = SubResource("ShaderMaterial_66myl")
+scale = Vector2(0.595, 0.595)
+texture = ExtResource("13_n5qme")
 
 [node name="buidling" type="Node2D" parent="." unique_id=826937246]
 

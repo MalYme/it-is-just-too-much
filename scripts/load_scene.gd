@@ -25,6 +25,7 @@ func change_level(next_level : int) -> void:
 		
 
 func start_game() ->void :
+	current_level=0
 	change_level(0)
 
 func to_next_scene(current_level2: int)->void:

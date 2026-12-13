@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://oxaf3xv72f1a"]
+
+[ext_resource type="Script" uid="uid://bm0al0taki2kp" path="res://scripts/dilogue/10_credit.gd" id="1_wsjon"]
+[ext_resource type="Shader" uid="uid://b522ba6djt11p" path="res://Resources/0__intro.tres" id="2_2eqg7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ta1d"]
+shader = ExtResource("2_2eqg7")
+
+[sub_resource type="SystemFont" id="SystemFont_73aqs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ibamq"]
+font = SubResource("SystemFont_73aqs")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_wsjon"]
+
+[node name="Intro" type="Control" unique_id=15843347]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wsjon")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=157125440]
+material = SubResource("ShaderMaterial_0ta1d")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9228095, 0.9256331, 0.26557255, 1)
+
+[node name="Text" type="Label" parent="." unique_id=494881855]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.843
+anchor_right = 0.5
+anchor_bottom = 0.843
+offset_left = -243.0
+offset_top = -135.0
+offset_right = 243.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Music by :
+Discord : @plescinosupremo
+Bio : https://andziaportfolio.straw.page/
+
+
+"
+label_settings = SubResource("LabelSettings_ibamq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text2" type="Label" parent="." unique_id=478970536]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.3
+anchor_right = 0.5
+anchor_bottom = 0.3
+offset_left = -243.0
+offset_top = -135.0
+offset_right = 243.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Dev by :
+@MalYme
+
+
+"
+label_settings = SubResource("LabelSettings_ibamq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text3" type="Label" parent="." unique_id=1940668023]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.3
+anchor_right = 0.5
+anchor_bottom = 0.529
+offset_left = -243.0
+offset_top = -135.0
+offset_right = 243.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "GameDesign and Assets by :
+@MalYme
+
+
+"
+label_settings = SubResource("LabelSettings_ibamq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text4" type="Label" parent="." unique_id=1182096150]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.3
+anchor_right = 0.5
+anchor_bottom = 0.889
+offset_left = -243.0
+offset_top = -135.0
+offset_right = 243.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Player and Cars assets by :
+@Lyzronx
+
+
+"
+label_settings = SubResource("LabelSettings_ibamq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=2061778404]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.943
+anchor_right = 0.5
+anchor_bottom = 0.943
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press space to go main menu"
+label_settings = SubResource("LabelSettings_wsjon")

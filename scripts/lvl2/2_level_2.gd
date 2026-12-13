@@ -18,7 +18,7 @@ var respawn_point := Vector2(900,-50)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	set_lvl2_player_start_parameter()
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -86,3 +86,22 @@ func _on__body_entered_cp_4(_body: Node2D) -> void:
 
 func _on__body_entered_cp_5(_body: Node2D) -> void:
 	respawn_point = Vector2(5500,46950)
+
+
+func _on_power_up_body_entered(_body: Node2D) -> void:
+	
+	$CanvasLayer/Label2.label_settings.font_size = 1
+	$CanvasLayer/Label2.visible=true
+	var tween : Tween = create_tween()
+	tween.tween_property($CanvasLayer/Label2,"label_settings:font_size",34,1)
+	set_lvl2_player_start_parameter()
+	get_tree().get_first_node_in_group("power_up").queue_free()
+	await get_tree().create_timer(3).timeout
+	$CanvasLayer/Label2.queue_free()
+
+
+func level_end() -> void:
+	LoadScene.change_level(1)
+
+func _on_ending_body_entered(_body: Node2D) -> void:
+	level_end()
