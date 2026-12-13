@@ -1,0 +1,6 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dm6qrlxsjr4o5"]
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(520, 140)

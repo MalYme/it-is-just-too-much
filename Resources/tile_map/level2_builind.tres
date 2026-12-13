@@ -1,0 +1,40 @@
+[gd_resource type="TileSet" format=3 uid="uid://b5x2mo5tnkh0a"]
+
+[ext_resource type="Texture2D" uid="uid://o47urbmvqx3l" path="res://assets/placeholder/building.png" id="1_56xfl"]
+[ext_resource type="Texture2D" uid="uid://cmy1478n7acd1" path="res://assets/tileset/building.png" id="2_rvxpp"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s5yq8"]
+texture = ExtResource("1_56xfl")
+texture_region_size = Vector2i(1000, 1000)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yubon"]
+texture = ExtResource("2_rvxpp")
+texture_region_size = Vector2i(1000, 1000)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+1:0/0 = 0
+1:0/0/probability = 0.2
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+2:0/0 = 0
+2:0/0/probability = 0.2
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+3:0/0 = 0
+3:0/0/probability = 0.1
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+0:1/0 = 0
+0:1/0/probability = 0.1
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+1:1/0 = 0
+1:1/0/probability = 0.05
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+2:1/0 = 0
+2:1/0/probability = 0.05
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+
+[resource]
+tile_size = Vector2i(1000, 1000)
+physics_layer_0/collision_layer = 2
+sources/0 = SubResource("TileSetAtlasSource_s5yq8")
+sources/1 = SubResource("TileSetAtlasSource_yubon")

@@ -1,0 +1,31 @@
+[gd_resource type="VisualShader" format=3 uid="uid://csswgooenhrws"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_lsoyy"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_lfp6t"]
+expanded_output_ports = [0]
+source = 1
+texture = SubResource("CanvasTexture_lsoyy")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_lfp6t"]
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_lsoyy"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_lsoyy"]
+constant = 0.05
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(628.5714, 171.42857)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_lfp6t")
+nodes/fragment/3/position = Vector2(-371.4286, 57.142857)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorCompose_lfp6t")
+nodes/fragment/4/position = Vector2(28.571428, 85.71429)
+nodes/fragment/5/node = SubResource("VisualShaderNodeVectorOp_lsoyy")
+nodes/fragment/5/position = Vector2(314.2857, 85.71429)
+nodes/fragment/7/node = SubResource("VisualShaderNodeFloatConstant_lsoyy")
+nodes/fragment/7/position = Vector2(57.142857, 314.2857)
+nodes/fragment/connections = PackedInt32Array(3, 1, 4, 0, 3, 3, 4, 2, 3, 2, 4, 1, 4, 0, 5, 0, 7, 0, 5, 1, 5, 0, 0, 0)

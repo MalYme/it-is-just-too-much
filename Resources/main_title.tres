@@ -1,0 +1,43 @@
+[gd_resource type="VisualShader" format=3 uid="uid://brgrfg0i8e6eh"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_idc3f"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o0r3f"]
+noise = SubResource("FastNoiseLite_idc3f")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_bs4ru"]
+texture = SubResource("NoiseTexture2D_o0r3f")
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_o0r3f"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4gi1h"]
+offset = Vector3(-1000, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_idc3f"]
+noise = SubResource("FastNoiseLite_4gi1h")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_oa35e"]
+texture = SubResource("NoiseTexture2D_idc3f")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_501hh"]
+texture = SubResource("NoiseTexture2D_idc3f")
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_naq8q"]
+default_input_values = [0, 0.0, 1, 0.4]
+operator = 2
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(1000, 85.71429)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_bs4ru")
+nodes/fragment/2/position = Vector2(171.42857, -85.71429)
+nodes/fragment/3/node = SubResource("VisualShaderNodeVectorCompose_o0r3f")
+nodes/fragment/3/position = Vector2(828.5715, 85.71429)
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_oa35e")
+nodes/fragment/4/position = Vector2(171.42857, 200)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture_501hh")
+nodes/fragment/5/position = Vector2(142.85715, 485.7143)
+nodes/fragment/6/node = SubResource("VisualShaderNodeFloatOp_naq8q")
+nodes/fragment/6/position = Vector2(628.5714, 314.2857)
+nodes/fragment/connections = PackedInt32Array(2, 0, 3, 0, 3, 0, 0, 0, 4, 0, 3, 1, 5, 0, 6, 0, 6, 0, 3, 2)

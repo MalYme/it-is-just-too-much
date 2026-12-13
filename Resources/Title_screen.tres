@@ -1,0 +1,27 @@
+[gd_resource type="VisualShader" format=3 uid="uid://b3petrd2l06vk"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_my1k1"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_e2ygi"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, Vector3(0.5, 0.5, 0.5)]
+op_type = 3
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_i03qo"]
+constant = Color(0.41568628, 0.023529412, 0.7176471, 1)
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_j1s26"]
+constant = Color(0.30323088, 0.48280412, 0.5469449, 1)
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/1/node = SubResource("VisualShaderNodeInput_my1k1")
+nodes/fragment/1/position = Vector2(-460, 340)
+nodes/fragment/2/node = SubResource("VisualShaderNodeMix_e2ygi")
+nodes/fragment/2/position = Vector2(60, 120)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorConstant_i03qo")
+nodes/fragment/3/position = Vector2(-300, 100)
+nodes/fragment/4/node = SubResource("VisualShaderNodeColorConstant_j1s26")
+nodes/fragment/4/position = Vector2(-300, 200)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 1, 0, 2, 2, 3, 0, 2, 0, 4, 0, 2, 1)

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c4ooixml4ns1t"]
+
+[ext_resource type="Texture2D" uid="uid://n3b5tkdvnp1o" path="res://icon.svg" id="1_grsjw"]
+[ext_resource type="PackedScene" uid="uid://cc7iinlt2un0" path="res://Scenes/player.tscn" id="2_f3mv6"]
+[ext_resource type="Shader" uid="uid://csswgooenhrws" path="res://Resources/2_test_all_shader.tres" id="3_byqfv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjai7"]
+size = Vector2(1774, 128)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_14xe2"]
+shader = ExtResource("3_byqfv")
+
+[node name="test_all_shader" type="Node2D" unique_id=680944161]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1467698619]
+position = Vector2(573, 351)
+
+[node name="Icon" type="Sprite2D" parent="StaticBody2D" unique_id=489611615]
+position = Vector2(-318.4999, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="Icon2" type="Sprite2D" parent="StaticBody2D" unique_id=1544941625]
+position = Vector2(-115, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="Icon3" type="Sprite2D" parent="StaticBody2D" unique_id=329043603]
+position = Vector2(93, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="Icon4" type="Sprite2D" parent="StaticBody2D" unique_id=380454648]
+position = Vector2(297, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="Icon5" type="Sprite2D" parent="StaticBody2D" unique_id=136828127]
+position = Vector2(502, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="Icon6" type="Sprite2D" parent="StaticBody2D" unique_id=1287563789]
+position = Vector2(704, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="Icon7" type="Sprite2D" parent="StaticBody2D" unique_id=318821459]
+position = Vector2(907, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="Icon8" type="Sprite2D" parent="StaticBody2D" unique_id=2056983561]
+position = Vector2(1109, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="Icon9" type="Sprite2D" parent="StaticBody2D" unique_id=1787879847]
+position = Vector2(1252, 0)
+scale = Vector2(1.5859383, 1)
+texture = ExtResource("1_grsjw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1429333133]
+position = Vector2(467, 0)
+shape = SubResource("RectangleShape2D_sjai7")
+
+[node name="Player" parent="." unique_id=1306306869 instance=ExtResource("2_f3mv6")]
+position = Vector2(549, 232)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=118919132]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1136582828]
+material = SubResource("ShaderMaterial_14xe2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

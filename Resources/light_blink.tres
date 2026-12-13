@@ -1,0 +1,62 @@
+[gd_resource type="VisualShader" format=3 uid="uid://c75ipbvn5cpeu"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_5flxq"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeRemap" id="VisualShaderNodeRemap_61j8o"]
+output_port_for_preview = 0
+default_input_values = [1, -1.0, 2, 1.0, 3, 0.0, 4, 1.0]
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_jwtao"]
+default_input_values = [0, 0.0, 1, 0.0, 2, 0.1, 3, Vector3(0, 0, 0), 4, Vector3(0, 0, 0), 5, Vector3(0, 0, 0)]
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_yir0a"]
+expanded_output_ports = [0]
+constant = Color(0.6659952, 0.6447466, 0.038671903, 1)
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_ce6eq"]
+constant = Color(0.58269274, 0.42150667, 0, 1)
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_4qyl4"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, Vector3(1, 1, 1)]
+op_type = 3
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_apxe8"]
+constant = Color(1, 1, 0, 1)
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_fu255"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_ri3fl"]
+output_port_for_preview = 0
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_0cfmd"]
+output_port_for_preview = 0
+function = 0
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(60, 380)
+nodes/fragment/1/node = SubResource("VisualShaderNodeInput_5flxq")
+nodes/fragment/1/position = Vector2(-720, 720)
+nodes/fragment/2/node = SubResource("VisualShaderNodeIf_jwtao")
+nodes/fragment/2/position = Vector2(-260, 380)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorConstant_yir0a")
+nodes/fragment/3/position = Vector2(-720, 120)
+nodes/fragment/4/node = SubResource("VisualShaderNodeColorConstant_ce6eq")
+nodes/fragment/4/position = Vector2(-1440, 300)
+nodes/fragment/5/node = SubResource("VisualShaderNodeMix_4qyl4")
+nodes/fragment/5/position = Vector2(-980, 360)
+nodes/fragment/6/node = SubResource("VisualShaderNodeColorConstant_apxe8")
+nodes/fragment/6/position = Vector2(-1440, 400)
+nodes/fragment/7/node = SubResource("VisualShaderNodeInput_fu255")
+nodes/fragment/7/position = Vector2(-2340, 480)
+nodes/fragment/8/node = SubResource("VisualShaderNodeVectorCompose_ri3fl")
+nodes/fragment/8/position = Vector2(-1300, 500)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFloatFunc_0cfmd")
+nodes/fragment/9/position = Vector2(-2000, 480)
+nodes/fragment/11/node = SubResource("VisualShaderNodeRemap_61j8o")
+nodes/fragment/11/position = Vector2(-1800, 480)
+nodes/fragment/connections = PackedInt32Array(1, 0, 2, 4, 1, 0, 2, 5, 2, 0, 0, 0, 1, 2, 2, 0, 3, 2, 2, 1, 4, 0, 5, 0, 5, 0, 2, 3, 6, 0, 5, 1, 8, 0, 5, 2, 7, 0, 9, 0, 9, 0, 11, 0, 11, 0, 8, 0, 11, 0, 8, 1, 11, 0, 8, 2)

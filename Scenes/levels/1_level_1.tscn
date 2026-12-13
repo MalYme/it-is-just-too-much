@@ -1,0 +1,426 @@
+[gd_scene format=4 uid="uid://1ok7pkrmbxgl"]
+
+[ext_resource type="Script" uid="uid://syi1svrtbx1w" path="res://scripts/lvl1/1_level_1.gd" id="1_gklxw"]
+[ext_resource type="PackedScene" uid="uid://cc7iinlt2un0" path="res://Scenes/player.tscn" id="1_tnt1e"]
+[ext_resource type="Texture2D" uid="uid://cmggv08jdci07" path="res://assets/placeholder/Bg.png" id="2_akc6j"]
+[ext_resource type="Shader" uid="uid://dg1vf0yahx3ki" path="res://Resources/1_level_1.tres" id="2_lh72x"]
+[ext_resource type="AudioStream" uid="uid://6rd27g7milcl" path="res://assets/audio/Level 1 theme.mp3" id="4_n8qyy"]
+[ext_resource type="Script" uid="uid://t26le63qbcpm" path="res://scripts/lvl1/level_1_moving_plate.gd" id="5_i53gb"]
+[ext_resource type="Script" uid="uid://g05qx6s3akdh" path="res://scripts/lvl1/main_cam.gd" id="5_n8qyy"]
+[ext_resource type="Texture2D" uid="uid://o47urbmvqx3l" path="res://assets/placeholder/building.png" id="8_4mhj0"]
+[ext_resource type="Shader" uid="uid://c8wscjwyi57q8" path="res://scripts/lvl1/floating.tres" id="8_gkfo3"]
+[ext_resource type="Texture2D" uid="uid://bxiu5eoda81d5" path="res://assets/moving_plat.png" id="8_hisdd"]
+[ext_resource type="Texture2D" uid="uid://bmn2mve11537n" path="res://assets/placeholder/power_up.png" id="8_q8ual"]
+[ext_resource type="Texture2D" uid="uid://c58svn4guvf2x" path="res://assets/placeholder/car.png" id="9_q8ual"]
+[ext_resource type="Script" uid="uid://dlxd3x5n4qi3y" path="res://scripts/lvl1/level_1_moving_plate2.gd" id="10_23iqm"]
+[ext_resource type="Texture2D" uid="uid://cmy1478n7acd1" path="res://assets/tileset/building.png" id="10_fco00"]
+[ext_resource type="Shader" uid="uid://c75ipbvn5cpeu" path="res://Resources/light_blink.tres" id="11_ieou2"]
+[ext_resource type="FontFile" uid="uid://chegjvgiwq0fj" path="res://assets/moonhouse.ttf" id="12_fco00"]
+[ext_resource type="Script" uid="uid://7ymywqhs44vn" path="res://scripts/lvl1/moving_car3.gd" id="12_wylpk"]
+[ext_resource type="Texture2D" uid="uid://66lee5qt7v4v" path="res://assets/wind.png" id="17_8bit5"]
+[ext_resource type="Shader" uid="uid://dm6qrlxsjr4o5" path="res://Resources/wind.tres" id="18_fdfin"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fco00"]
+shader = ExtResource("2_lh72x")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1y20"]
+size = Vector2(1436, 119)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aia5s"]
+size = Vector2(1965, 720.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khurj"]
+size = Vector2(13392, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heove"]
+size = Vector2(20, 19018)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lh72x"]
+shader = ExtResource("8_gkfo3")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aia5s"]
+radius = 27.073973
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aia5s"]
+radius = 44.0
+height = 208.43
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n1y20"]
+radius = 37.0
+height = 128.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gkfo3"]
+shader = ExtResource("11_ieou2")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q8ual"]
+texture = ExtResource("8_4mhj0")
+texture_region_size = Vector2i(1000, 1000)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pwa8p"]
+texture = ExtResource("10_fco00")
+texture_region_size = Vector2i(1000, 1000)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+1:0/0 = 0
+1:0/0/probability = 0.2
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+2:0/0 = 0
+2:0/0/probability = 0.2
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+3:0/next_alternative_id = 3
+3:0/0 = 0
+3:0/0/probability = 0.1
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+0:1/0 = 0
+0:1/0/probability = 0.1
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+1:1/0 = 0
+1:1/0/probability = 0.05
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+2:1/0 = 0
+2:1/0/probability = 0.05
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+
+[sub_resource type="TileSet" id="TileSet_aia5s"]
+tile_size = Vector2i(1000, 1000)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_q8ual")
+sources/1 = SubResource("TileSetAtlasSource_pwa8p")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gi1h"]
+size = Vector2(2823, 20)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8p2d5"]
+font = ExtResource("12_fco00")
+font_size = 34
+font_color = Color(0.47843137, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ddse1"]
+shader = ExtResource("18_fdfin")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f8xxk"]
+texture = ExtResource("17_8bit5")
+texture_region_size = Vector2i(200, 50)
+0:0/0 = 0
+0:0/0/probability = 0.15
+0:1/0 = 0
+0:1/0/probability = 0.15
+0:2/0 = 0
+0:2/0/probability = 0.15
+1:0/0 = 0
+1:0/0/probability = 0.8
+
+[sub_resource type="TileSet" id="TileSet_d3gxn"]
+tile_size = Vector2i(200, 50)
+sources/0 = SubResource("TileSetAtlasSource_f8xxk")
+
+[node name="Level 1" type="Node2D" unique_id=305105666]
+script = ExtResource("1_gklxw")
+level_jump_strenght = 4000
+
+[node name="BG" type="Node2D" parent="." unique_id=666188881]
+metadata/_edit_lock_ = true
+
+[node name="Bg" type="Sprite2D" parent="BG" unique_id=854784265]
+material = SubResource("ShaderMaterial_fco00")
+position = Vector2(-1161, -10453.001)
+scale = Vector2(14.812691, 11.1056)
+texture = ExtResource("2_akc6j")
+
+[node name="Player" parent="." unique_id=1306306869 instance=ExtResource("1_tnt1e")]
+position = Vector2(-5643, 986)
+collision_mask = 2
+jump_strenght = 800
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player" unique_id=1300507581]
+stream = ExtResource("4_n8qyy")
+autoplay = true
+max_distance = 50000.0
+attenuation = 1e-05
+
+[node name="Main Cam" type="Camera2D" parent="." unique_id=293852169]
+zoom = Vector2(0.09, 0.09)
+limit_left = -6600
+limit_right = 6600
+limit_bottom = 1100
+script = ExtResource("5_n8qyy")
+un_zoom = 0.09
+metadata/_edit_lock_ = true
+
+[node name="Timers" type="Node" parent="." unique_id=1088172117]
+
+[node name="Before1zoom" type="Timer" parent="Timers" unique_id=1095007817]
+wait_time = 0.1
+one_shot = true
+
+[node name="Moving_plat" type="AnimatableBody2D" parent="." unique_id=1231596939]
+position = Vector2(-903, -4912)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_i53gb")
+speed = 800
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Moving_plat" unique_id=1610404964]
+shape = SubResource("RectangleShape2D_n1y20")
+debug_color = Color(0.4256346, 0.6025899, 0.041966, 0.41960785)
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Moving_plat" unique_id=1470682785]
+scale = Vector2(1.028, 1.208)
+texture = ExtResource("8_hisdd")
+
+[node name="Zones" type="Node2D" parent="." unique_id=1252089280]
+
+[node name="WindZone" type="Area2D" parent="Zones" unique_id=526034317]
+position = Vector2(-2994, -12301)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zones/WindZone" unique_id=2055006733]
+position = Vector2(-500.5, 0)
+shape = SubResource("RectangleShape2D_aia5s")
+debug_color = Color(0.915529, 0.27038106, 0.2751333, 0.41960785)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Zones/WindZone" unique_id=1970902437]
+position = Vector2(2511, 0)
+shape = SubResource("RectangleShape2D_aia5s")
+debug_color = Color(0.915529, 0.27038106, 0.2751333, 0.41960785)
+
+[node name="DeathZone" type="Area2D" parent="Zones" unique_id=808006263]
+position = Vector2(0, 1194)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zones/DeathZone" unique_id=893046370]
+shape = SubResource("RectangleShape2D_khurj")
+
+[node name="limit" type="Node2D" parent="Zones" unique_id=504217265]
+
+[node name="left" type="StaticBody2D" parent="Zones/limit" unique_id=881624760]
+position = Vector2(-6747, 1203)
+collision_layer = 2
+collision_mask = 0
+
+[node name="left" type="CollisionShape2D" parent="Zones/limit/left" unique_id=640159212]
+position = Vector2(154, -9507)
+shape = SubResource("RectangleShape2D_heove")
+
+[node name="right" type="StaticBody2D" parent="Zones/limit" unique_id=2129209668]
+position = Vector2(6579, 1203)
+collision_layer = 2
+collision_mask = 0
+
+[node name="right" type="CollisionShape2D" parent="Zones/limit/right" unique_id=873998349]
+position = Vector2(12, -9508)
+shape = SubResource("RectangleShape2D_heove")
+
+[node name="Item" type="Node2D" parent="." unique_id=1604287268]
+
+[node name="power_up" type="Area2D" parent="Item" unique_id=1350108110 groups=["power_up"]]
+position = Vector2(-5365, 936)
+scale = Vector2(1.44, 1.44)
+
+[node name="PowerUp" type="Sprite2D" parent="Item/power_up" unique_id=147096290]
+material = SubResource("ShaderMaterial_lh72x")
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("8_q8ual")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Item/power_up" unique_id=126486502]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_aia5s")
+metadata/_edit_lock_ = true
+
+[node name="car_1" type="StaticBody2D" parent="Item" unique_id=1213033728]
+position = Vector2(4371, -12715)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Item/car_1" unique_id=582352704]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Item/car_1" unique_id=388889915]
+texture = ExtResource("9_q8ual")
+metadata/_edit_lock_ = true
+
+[node name="car_2" type="StaticBody2D" parent="Item" unique_id=1454470883]
+position = Vector2(5143, -13409)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Item/car_2" unique_id=1694061544]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Item/car_2" unique_id=1607821589]
+texture = ExtResource("9_q8ual")
+metadata/_edit_lock_ = true
+
+[node name="Ending" type="Area2D" parent="Item" unique_id=1418122714]
+position = Vector2(-542, -20079)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Item/Ending" unique_id=253936392]
+shape = SubResource("CapsuleShape2D_n1y20")
+metadata/_edit_lock_ = true
+
+[node name="buidling" type="Node2D" parent="." unique_id=826937246]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="buidling" unique_id=1580778500]
+material = SubResource("ShaderMaterial_gkfo3")
+position = Vector2(250, 24)
+tile_map_data = PackedByteArray("AABQ6PoBAAAAAAAAAAD5/wAAAQAAAAAAAAD5////AQAAAAAAAAD5//7/AQABAAAAAAD5//3/AQACAAEAAAD5//z/AQAAAAAAAAD5//v/AQAAAAAAAAD5//r/AQAAAAEAAAD7/wAAAQACAAAAAAD7////AQAAAAAAAAD7//7/AQAAAAAAAAD7//3/AQABAAAAAAD7//z/AQAAAAAAAAD7//v/AQACAAAAAAD7//r/AQACAAAAAAD5/wEAAQAAAAAAAAD7/wEAAQABAAAAAAD6/wEAAQAAAAAAAAD5/wIAAQAAAAAAAAD5/wMAAQAAAAAAAAD7/wIAAQAAAAAAAAD5//n/AQAAAAAAAAD5//j/AQAAAAAAAAD5//f/AQACAAAAAAD9//v/AQAAAAAAAAD9//z/AQAAAAEAAAD9//3/AQAAAAAAAAD9//7/AQAAAAAAAAD9/wAAAQAAAAAAAAD9////AQADAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQACAAAAAAABAAAAAQACAAAAAAACAAAAAQAAAAAAAAACAP//AQABAAAAAAABAP//AQAAAAAAAAABAP7/AQAAAAAAAAABAP3/AQACAAAAAAACAP3/AQABAAEAAAACAPz/AQAAAAAAAAACAPv/AQAAAAAAAAABAPv/AQAAAAAAAAABAPz/AQACAAAAAAACAP7/AQACAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAACAPn/AQACAAAAAAACAPj/AQAAAAAAAAADAPv/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQADAAAAAAAEAP//AQAAAAAAAAAEAP7/AQAAAAAAAAAEAP3/AQADAAAAAAAEAPz/AQAAAAAAAAAEAPv/AQAAAAAAAAAEAPr/AQAAAAAAAAAEAPn/AQAAAAAAAAAEAPj/AQAAAAAAAAAEAAAAAQAAAAAAAAADAAAAAQACAAAAAAABAAEAAQAAAAEAAAABAAIAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAADAAIAAQAAAAAAAAACAAIAAQACAAAAAAAFAAIAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAAAAQACAAAAAAAFAP//AQAAAAAAAAAFAP7/AQABAAAAAAAFAP3/AQACAAAAAAAFAPz/AQAAAAEAAAAFAPv/AQAAAAAAAAAFAPr/AQAAAAAAAAAFAPn/AQACAAEAAAAFAPj/AQAAAAAAAAAFAPf/AQAAAAAAAAAFAPb/AQAAAAAAAAAFAPX/AQAAAAAAAAAFAPP/AQAAAAEAAAAFAPL/AQAAAAAAAAADAPT/AQABAAAAAAADAPP/AQAAAAAAAAADAPL/AQAAAAAAAAACAPL/AQAAAAAAAAABAPL/AQAAAAAAAAD5//L/AQABAAAAAAD5//P/AQAAAAAAAAD5//T/AQAAAAAAAAD5//X/AQACAAEAAAD5//b/AQAAAAAAAAD6//L/AQAAAAAAAAD5//H/AQAAAAEAAAD5//D/AQABAAAAAAD5/+//AQAAAAAAAAD5/+7/AQACAAAAAAABAPP/AQAAAAEAAAABAPT/AQACAAAAAAAAAPT/AQACAAAAAAD///T/AQAAAAAAAAD+//T/AQAAAAAAAAD9//T/AQADAAAAAAD8//T/AQAAAAAAAAD7//T/AQAAAAAAAAD6//T/AQAAAAAAAAD6//P/AQAAAAAAAAAGAPL/AQACAAAAAAAGAPP/AQABAAEAAAAGAPT/AQAAAAAAAAAGAPX/AQAAAAAAAAAGAPb/AQABAAAAAAAGAPf/AQAAAAAAAAAGAPj/AQAAAAAAAAAGAPn/AQAAAAAAAAAGAPr/AQAAAAAAAAAGAPv/AQADAAAAAAAGAPz/AQADAAAAAAAGAP3/AQAAAAAAAAAGAP7/AQABAAAAAAAGAP//AQAAAAAAAAAGAAAAAQAAAAAAAAAGAAEAAQABAAAAAAAGAAIAAQAAAAAAAAAGAPH/AQAAAAAAAAAGAPD/AQAAAAAAAAAGAO//AQAAAAAAAAAGAO7/AQABAAEAAAAFAPH/AQAAAAEAAAAFAPD/AQAAAAAAAAAFAO//AQAAAAAAAAAGAO3/AQAAAAAAAAAGAOz/AQACAAAAAAAGAOv/AQAAAAAAAAAGAOr/AQAAAAAAAAD8//D/AQABAAEAAAD9//D/AQACAAEAAAD+//D/AQAAAAEAAAD//+//AQACAAAAAAD//+7/AQAAAAAAAAD//+3/AQAAAAAAAAD//+z/AQADAAAAAAD+/+z/AQAAAAAAAAD+/+7/AQACAAEAAAAAAO//AQACAAAAAAABAO//AQACAAAAAAACAO//AQAAAAAAAAACAO7/AQABAAAAAAACAO3/AQAAAAAAAAACAOz/AQABAAAAAAADAOz/AQAAAAAAAAAEAOz/AQAAAAAAAAAFAOz/AQACAAEAAAABAOz/AQAAAAAAAAAAAOz/AQAAAAAAAAAAAO3/AQABAAEAAAAAAO7/AQACAAAAAAABAO7/AQADAAAAAAABAO3/AQAAAAEAAAADAO//AQABAAEAAAD5/+3/AQAAAAAAAAD5/+z/AQAAAAAAAAD6/+z/AQAAAAAAAAD7/+z/AQAAAAAAAAD8/+z/AQAAAAAAAAD8/+v/AQAAAAAAAAD8/+r/AQABAAAAAAD8/+n/AQAAAAAAAAD8/+j/AQABAAAAAAD5/+v/AQAAAAAAAAD5/+r/AQAAAAAAAAD5/+n/AQACAAEAAAD5/+j/AQAAAAAAAAD5/+f/AQAAAAAAAAD4/+n/AQAAAAAAAAD4/+r/AQACAAEAAAD4/+v/AQAAAAAAAAD4/+z/AQAAAAAAAAD4/+3/AQAAAAAAAAD4/+7/AQAAAAAAAAD4/+//AQAAAAAAAAD4//D/AQAAAAAAAAD4//H/AQAAAAEAAAD4//L/AQACAAAAAAD4//P/AQAAAAAAAAD3/+z/AQAAAAAAAAD3/+3/AQAAAAAAAAD3/+7/AQACAAAAAAD3/+//AQACAAAAAAD3//D/AQAAAAAAAAD3//H/AQABAAAAAAD3//L/AQAAAAAAAAD3//P/AQAAAAAAAAD3//T/AQADAAAAAAD3//X/AQABAAAAAAD3//b/AQAAAAAAAAD3//f/AQACAAAAAAD3//j/AQACAAAAAAD3//n/AQAAAAAAAAD3//r/AQAAAAAAAAD3//v/AQAAAAAAAAD4//r/AQADAAAAAAD4//v/AQAAAAAAAAD4//z/AQAAAAAAAAD4//3/AQAAAAAAAAD4//7/AQABAAAAAAD4////AQAAAAAAAAD4/wAAAQABAAAAAAD4/wEAAQAAAAAAAAD4/wIAAQAAAAAAAAD3//z/AQAAAAAAAAD3//7/AQAAAAAAAAD3////AQADAAAAAAD3/wAAAQAAAAAAAAD3/wEAAQAAAAAAAAD3/wIAAQABAAAAAAD2/wIAAQAAAAAAAAD2/wEAAQACAAAAAAD2/wAAAQAAAAAAAAD2////AQAAAAEAAAD2//7/AQAAAAEAAAD2//z/AQAAAAAAAAD2//v/AQAAAAAAAAD2//r/AQAAAAEAAAD2//b/AQABAAAAAAD2//X/AQAAAAAAAAD2//T/AQABAAAAAAD2//P/AQAAAAAAAAD2//L/AQAAAAAAAAD2//H/AQAAAAAAAAD2//f/AQAAAAAAAAD2//j/AQAAAAAAAAD2//n/AQAAAAAAAAD1/+//AQAAAAAAAAD1//D/AQAAAAAAAAD1//H/AQAAAAAAAAD1//L/AQACAAAAAAD1//P/AQABAAAAAAD1//T/AQAAAAAAAAD1//X/AQAAAAAAAAD1//b/AQAAAAAAAAD1//n/AQACAAAAAAD1//r/AQAAAAAAAAD1//f/AQADAAAAAAD1//j/AQAAAAAAAAD1//v/AQAAAAAAAAD1//z/AQAAAAAAAAD1/wIAAQACAAEAAAD1/wEAAQADAAAAAAD1/wAAAQADAAAAAAD1////AQAAAAAAAAD1//7/AQAAAAAAAAD7/+v/AQAAAAAAAAD7/+r/AQAAAAAAAAD7/+n/AQACAAAAAAD6/+r/AQADAAAAAAD6/+v/AQABAAAAAAD7/+3/AQAAAAAAAAD6/+3/AQADAAAAAAD6/+7/AQAAAAAAAAD1//3/AQAAAAEAAAD2//3/AQAAAAAAAAD3//3/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_aia5s")
+
+[node name="Ground" type="Node2D" parent="." unique_id=161157791]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Ground" unique_id=1911301865]
+position = Vector2(-6573, 1036)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/StaticBody2D" unique_id=187163160]
+position = Vector2(1401.5, 0)
+shape = SubResource("RectangleShape2D_4gi1h")
+debug_color = Color(0.8456166, 0.37841237, 3.85046e-07, 0.41960785)
+
+[node name="Mouving Car" type="Node2D" parent="." unique_id=338050736]
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="Mouving Car" unique_id=1694787452]
+position = Vector2(-5635, -956)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_i53gb")
+move_dist = 770
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouving Car/AnimatableBody2D" unique_id=140419879]
+position = Vector2(5, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mouving Car/AnimatableBody2D" unique_id=1691815461]
+texture = ExtResource("9_q8ual")
+
+[node name="AnimatableBody2D2" type="AnimatableBody2D" parent="Mouving Car" unique_id=1532634165]
+position = Vector2(-5635, -2389)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_i53gb")
+move_dist = 770
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouving Car/AnimatableBody2D2" unique_id=1103038717]
+position = Vector2(5, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mouving Car/AnimatableBody2D2" unique_id=1857526803]
+texture = ExtResource("9_q8ual")
+
+[node name="AnimatableBody2D3" type="AnimatableBody2D" parent="Mouving Car" unique_id=1328506604]
+position = Vector2(-5635, -4880)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_i53gb")
+move_dist = 770
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouving Car/AnimatableBody2D3" unique_id=541057724]
+position = Vector2(5, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mouving Car/AnimatableBody2D3" unique_id=531155828]
+texture = ExtResource("9_q8ual")
+
+[node name="AnimatableBody2D4" type="AnimatableBody2D" parent="Mouving Car" unique_id=1235086025]
+position = Vector2(-4866, -1933)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("10_23iqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouving Car/AnimatableBody2D4" unique_id=2035216008]
+position = Vector2(5, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mouving Car/AnimatableBody2D4" unique_id=452373554]
+texture = ExtResource("9_q8ual")
+
+[node name="AnimatableBody2D5" type="AnimatableBody2D" parent="Mouving Car" unique_id=571295341]
+position = Vector2(-4853, -3900)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("10_23iqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouving Car/AnimatableBody2D5" unique_id=2141440698]
+position = Vector2(5, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mouving Car/AnimatableBody2D5" unique_id=715469432]
+texture = ExtResource("9_q8ual")
+
+[node name="AnimatableBody2D6" type="AnimatableBody2D" parent="Mouving Car" unique_id=825996214]
+position = Vector2(-1095, -12762)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("12_wylpk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouving Car/AnimatableBody2D6" unique_id=1034596812]
+position = Vector2(5, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mouving Car/AnimatableBody2D6" unique_id=983804938]
+texture = ExtResource("9_q8ual")
+
+[node name="AnimatableBody2D7" type="AnimatableBody2D" parent="Mouving Car" unique_id=1374613041]
+position = Vector2(-3790, -12810)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("12_wylpk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouving Car/AnimatableBody2D7" unique_id=104959340]
+position = Vector2(5, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aia5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mouving Car/AnimatableBody2D7" unique_id=1254621752]
+texture = ExtResource("9_q8ual")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1618602022]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1721002862]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "For a little time you gain the power of big jump"
+label_settings = SubResource("LabelSettings_8p2d5")
+
+[node name="wind" type="Node2D" parent="." unique_id=677940321]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="wind" unique_id=1921241205]
+material = SubResource("ShaderMaterial_ddse1")
+position = Vector2(-68.675, -12.56)
+tile_map_data = PackedByteArray("AAD4/wP/AAABAAAAAAD5/w//AAABAAAAAAD6/wP/AAABAAAAAAD6/wT/AAABAAAAAAD7/wP/AAABAAAAAAD+/wT/AAABAAAAAAD+/wX/AAABAAAAAAD+/xD/AAABAAAAAAD//wf/AAABAAAAAAD//wn/AAABAAAAAAAAAAP/AAABAAAAAAACAAb/AAABAAAAAAACAA3/AAABAAAAAAACAA7/AAABAAAAAAD8/w7/AAAAAAAAAAD8/w//AAABAAAAAAD6/wX/AAABAAAAAAD7/wb/AAABAAAAAAD8/wf/AAABAAAAAAD9/wn/AAABAAAAAAD8/wb/AAAAAAAAAAD+/wj/AAABAAAAAAD+/wr/AAABAAAAAAD//w3/AAAAAAEAAAABAAv/AAABAAAAAAABAAr/AAAAAAAAAAABAAn/AAABAAAAAAABAAj/AAABAAAAAAABAAf/AAABAAAAAAABAAb/AAABAAAAAAABAAX/AAABAAAAAAABAAT/AAAAAAIAAAACAAf/AAABAAAAAAD9/wf/AAABAAAAAAD8/wX/AAABAAAAAAD9/wX/AAABAAAAAAD5/xD/AAAAAAIAAAD5/wr/AAABAAAAAAD5/wv/AAABAAAAAAD5/wn/AAABAAAAAAD5/wj/AAAAAAEAAAD7/w3/AAABAAAAAAD9/wr/AAAAAAAAAAD+/wf/AAAAAAAAAAD//wb/AAABAAAAAAAAAAn/AAAAAAIAAAAAAA3/AAABAAAAAAABAA7/AAAAAAAAAAD+/wP/AAAAAAEAAAD9/wP/AAABAAAAAAAAAAf/AAABAAAAAAAAAAj/AAABAAAAAAD6/wb/AAAAAAIAAADq/wT/AAABAAAAAADq/wX/AAABAAAAAADq/wj/AAABAAAAAADq/wb/AAABAAAAAADq/wf/AAABAAAAAADq/wn/AAABAAAAAADq/wr/AAABAAAAAADq/wv/AAABAAAAAADq/wz/AAABAAAAAADq/w3/AAABAAAAAADq/w7/AAABAAAAAADq/w//AAABAAAAAADr/wf/AAABAAAAAADr/wb/AAABAAAAAADr/wX/AAAAAAAAAADr/wT/AAABAAAAAADs/wb/AAABAAAAAADs/wf/AAABAAAAAADs/wj/AAABAAAAAADs/wn/AAABAAAAAADt/wn/AAABAAAAAADt/wr/AAABAAAAAADu/wr/AAABAAAAAADv/wr/AAABAAAAAADw/wr/AAABAAAAAADx/wf/AAABAAAAAADx/wX/AAABAAAAAADv/wX/AAABAAAAAADu/wX/AAABAAAAAADu/wb/AAABAAAAAADt/wb/AAABAAAAAADs/wX/AAABAAAAAADt/wj/AAABAAAAAADu/wv/AAABAAAAAADu/wz/AAABAAAAAADu/w3/AAABAAAAAADu/w7/AAABAAAAAADu/w//AAABAAAAAADu/xD/AAABAAAAAADu/xH/AAABAAAAAADv/xD/AAABAAAAAADv/w//AAABAAAAAADv/w7/AAAAAAAAAADw/w3/AAABAAAAAADq/wP/AAABAAAAAADr/wP/AAABAAAAAADr/wj/AAABAAAAAADr/wn/AAABAAAAAADr/wr/AAABAAAAAADr/wv/AAABAAAAAADr/wz/AAAAAAAAAADr/w3/AAABAAAAAADr/w7/AAABAAAAAADr/w//AAABAAAAAADs/wP/AAABAAAAAADs/wT/AAABAAAAAADs/wr/AAABAAAAAADs/wv/AAABAAAAAADs/wz/AAABAAAAAADs/w3/AAAAAAIAAADs/w7/AAABAAAAAADs/w//AAABAAAAAADt/wP/AAABAAAAAADt/wT/AAABAAAAAADt/wX/AAABAAAAAADt/wf/AAABAAAAAADt/wv/AAABAAAAAADt/wz/AAABAAAAAADt/w3/AAABAAAAAADt/w7/AAABAAAAAADt/w//AAABAAAAAADu/wP/AAABAAAAAADu/wT/AAABAAAAAADu/wf/AAABAAAAAADu/wj/AAABAAAAAADu/wn/AAABAAAAAADv/wP/AAABAAAAAADv/wT/AAABAAAAAADv/wb/AAABAAAAAADv/wf/AAABAAAAAADv/wj/AAABAAAAAADv/wn/AAABAAAAAADv/wv/AAAAAAEAAADv/wz/AAABAAAAAADv/w3/AAABAAAAAADw/wP/AAABAAAAAADw/wT/AAABAAAAAADw/wX/AAABAAAAAADw/wb/AAABAAAAAADw/wf/AAABAAAAAADw/wj/AAABAAAAAADw/wn/AAAAAAIAAADw/wv/AAAAAAAAAADw/wz/AAABAAAAAADw/w7/AAABAAAAAADw/w//AAABAAAAAADx/wP/AAABAAAAAADx/wT/AAABAAAAAADx/wb/AAABAAAAAADx/wj/AAABAAAAAADx/wn/AAABAAAAAADx/wr/AAABAAAAAADx/wv/AAABAAAAAADx/wz/AAABAAAAAADx/w3/AAABAAAAAADx/w7/AAABAAAAAADx/w//AAABAAAAAADy/wP/AAABAAAAAADy/wT/AAABAAAAAADy/wX/AAABAAAAAADy/wb/AAABAAAAAADy/wf/AAAAAAAAAADy/wj/AAABAAAAAADy/wn/AAABAAAAAADy/wr/AAABAAAAAADy/wv/AAABAAAAAADy/wz/AAABAAAAAADy/w3/AAAAAAAAAADy/w7/AAABAAAAAADy/w//AAABAAAAAADz/wP/AAABAAAAAADz/wT/AAABAAAAAADz/wX/AAABAAAAAADz/wb/AAABAAAAAADz/wf/AAABAAAAAADz/wj/AAABAAAAAADz/wn/AAABAAAAAADz/wr/AAAAAAAAAADz/wv/AAABAAAAAADz/wz/AAABAAAAAADz/w3/AAAAAAIAAADz/w7/AAABAAAAAADz/w//AAABAAAAAAA=")
+tile_set = SubResource("TileSet_d3gxn")
+
+[connection signal="state_exit" from="Player" to="Main Cam" method="_on_player_state_exit"]
+[connection signal="timeout" from="Timers/Before1zoom" to="Main Cam" method="_on_before_1_zoom_timeout"]
+[connection signal="body_entered" from="Zones/WindZone" to="." method="_on_wind_zone_body_entered"]
+[connection signal="body_exited" from="Zones/WindZone" to="." method="_on_wind_zone_body_exited"]
+[connection signal="body_entered" from="Zones/DeathZone" to="." method="_on_death_zone_body_entered"]
+[connection signal="body_entered" from="Item/power_up" to="." method="_on_power_up_body_entered"]
+[connection signal="body_entered" from="Item/Ending" to="." method="_on_ending_body_entered"]

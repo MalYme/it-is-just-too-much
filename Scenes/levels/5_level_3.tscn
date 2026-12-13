@@ -1,0 +1,153 @@
+[gd_scene format=4 uid="uid://coq1x30i1wck5"]
+
+[ext_resource type="Script" uid="uid://25db14pfisbf" path="res://scripts/lvl3/Level3.gd" id="1_1e4j7"]
+[ext_resource type="PackedScene" uid="uid://cc7iinlt2un0" path="res://Scenes/player.tscn" id="2_ddse1"]
+[ext_resource type="Script" uid="uid://s5xfw57e2pf5" path="res://scripts/lvl1/Lv1_cam.gd" id="3_jmekw"]
+[ext_resource type="Texture2D" uid="uid://o47urbmvqx3l" path="res://assets/placeholder/building.png" id="4_wxj3v"]
+[ext_resource type="Texture2D" uid="uid://dp8q48vijswad" path="res://assets/placeholder/building_tile.png" id="5_2vbsr"]
+[ext_resource type="Texture2D" uid="uid://cmy1478n7acd1" path="res://assets/tileset/building.png" id="6_ddse1"]
+[ext_resource type="FontFile" uid="uid://chegjvgiwq0fj" path="res://assets/moonhouse.ttf" id="6_j5pnl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bgv28"]
+texture = ExtResource("4_wxj3v")
+texture_region_size = Vector2i(1000, 1000)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cvu0l"]
+texture = ExtResource("5_2vbsr")
+texture_region_size = Vector2i(1000, 1000)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(500, -500, 500, 500, -500, 500)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(500, 500, -500, 500, -500, -500)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ieou2"]
+texture = ExtResource("6_ddse1")
+texture_region_size = Vector2i(1000, 1000)
+0:0/0 = 0
+0:0/0/probability = 0.5
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+1:0/0 = 0
+1:0/0/probability = 0.5
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+2:0/0 = 0
+2:0/0/probability = 0.2
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+3:0/0 = 0
+3:0/0/probability = 0.2
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+0:1/0 = 0
+0:1/0/probability = 0.2
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+1:1/0 = 0
+1:1/0/probability = 0.2
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+2:1/0 = 0
+2:1/0/probability = 0.2
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-500, -500, 500, -500, 500, 500, -500, 500)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(500, -500, 500, 500, -500, 500)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(500, -500, 500, 500, -500, 500)
+
+[sub_resource type="TileSet" id="TileSet_aia5s"]
+tile_size = Vector2i(1000, 1000)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_bgv28")
+sources/1 = SubResource("TileSetAtlasSource_cvu0l")
+sources/2 = SubResource("TileSetAtlasSource_ieou2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_2vm07"]
+font = ExtResource("6_j5pnl")
+font_size = 83
+font_color = Color(0.66920394, 2.6110934e-06, 5.2943824e-07, 1)
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 43
+shadow_color = Color(0.43137255, 0.13333334, 0.23529412, 0.49019608)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aia5s"]
+size = Vector2(14085.75, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vm07"]
+size = Vector2(26566, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1y20"]
+size = Vector2(119, 507)
+
+[node name="Level 3" type="Node2D" unique_id=1301768454]
+script = ExtResource("1_1e4j7")
+level_speed = 1000
+level_max_speed = 4000
+
+[node name="Player" parent="." unique_id=1306306869 instance=ExtResource("2_ddse1")]
+position = Vector2(0, -156)
+collision_mask = 2
+
+[node name="Main Cam" type="Camera2D" parent="." unique_id=353089896]
+position = Vector2(0, -156)
+zoom = Vector2(0.09, 0.09)
+limit_enabled = false
+limit_left = -6600
+limit_right = 6600
+limit_bottom = 1100
+script = ExtResource("3_jmekw")
+target_diff = 80
+metadata/_edit_lock_ = true
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1291836981]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAAAAAAAgAAAAEAAAACAAAAAgAAAAAAAAADAAAAAgACAAAAAAD//wAAAgAAAAAAAAD+////AgAAAAEAAAD+/wAAAgADAAAAAAD+//3/AgADAAAAAAD+//7/AgAAAAAAAAAIAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAALAAAAAgAAAAEAAAANAAAAAgACAAAAAAAPAAAAAgADAAAAAAARAAAAAgABAAAAAAATAAAAAgABAAAAAAAUAAAAAgABAAAAAAAUAP//AgAAAAIAAAAVAP7/AgABAAIAAAAWAP3/AgAAAAIAAAAVAAAAAgAAAAAAAAAWAAAAAgACAAEAAAAWAP//AgACAAAAAAAWAP7/AgAAAAAAAAAVAP//AgAAAAAAAAAcAP3/AgACAAEAAAAcAP7/AgACAAAAAAAcAP//AgADAAAAAAAcAAAAAgAAAAAAAAAbAPz/AgAAAAAAAAAaAPz/AgADAAAAAAAZAPz/AgABAAEAAAAeAPz/AgAAAAAAAAAdAPz/AgADAAAAAAAcAPz/AgAAAAAAAAAhAPz/AgABAAEAAAAiAPz/AgAAAAAAAAAlAPz/AgAAAAEAAAAmAPz/AgAAAAAAAAApAPz/AgABAAEAAAAqAPz/AgABAAAAAAAuAPz/AgACAAEAAAAvAPz/AgAAAAAAAAAwAPz/AgABAAAAAAA0APz/AgAAAAAAAAA1APz/AgACAAAAAAA2APz/AgACAAAAAAA6APz/AgABAAAAAAA7APz/AgABAAAAAAA8APz/AgAAAAAAAAA9APz/AgAAAAAAAABCAPz/AgACAAEAAABHAPz/AgACAAEAAABLAPz/AgAAAAEAAABQAPz/AgAAAAAAAAA=")
+tile_set = SubResource("TileSet_aia5s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2082153998]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1924389232]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -582.5
+offset_top = -117.5
+offset_right = 582.5
+offset_bottom = 117.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.06981317
+scale = Vector2(1e-05, 1e-05)
+text = "YOU'RE DEAD "
+label_settings = SubResource("LabelSettings_2vm07")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="death_Zone" type="Area2D" parent="." unique_id=1849330975]
+collision_layer = 4
+
+[node name="1" type="CollisionShape2D" parent="death_Zone" unique_id=1054651503]
+position = Vector2(7025.125, 537)
+shape = SubResource("RectangleShape2D_aia5s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="death_Zone" unique_id=872711614]
+position = Vector2(27898, -1396)
+shape = SubResource("RectangleShape2D_2vm07")
+
+[node name="Upperwind" type="Node2D" parent="." unique_id=1075516945]
+
+[node name="Area2D" type="Area2D" parent="Upperwind" unique_id=2087197594]
+position = Vector2(12277, -1510)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Upperwind/Area2D" unique_id=2011790231]
+position = Vector2(-49.5, -243.5)
+shape = SubResource("RectangleShape2D_n1y20")
+debug_color = Color(0.934397, 0.2535234, 0.10958753, 0.41960785)
+
+[connection signal="body_entered" from="death_Zone" to="." method="_on_death_zone_body_entered"]
+[connection signal="body_entered" from="Upperwind/Area2D" to="." method="_on_area_2d_body_entered"]

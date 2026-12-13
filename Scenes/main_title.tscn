@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ciny4vioqnkwj"]
+
+[ext_resource type="Script" uid="uid://dacb802b34vyy" path="res://scripts/main_title.gd" id="1_c8ea4"]
+[ext_resource type="FontFile" uid="uid://chegjvgiwq0fj" path="res://assets/moonhouse.ttf" id="2_0bsj8"]
+[ext_resource type="Shader" uid="uid://b3petrd2l06vk" path="res://Resources/Title_screen.tres" id="2_66myl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sx8sy"]
+shader = ExtResource("2_66myl")
+
+[sub_resource type="LabelSettings" id="LabelSettings_aia5s"]
+font = ExtResource("2_0bsj8")
+font_size = 35
+font_color = Color(1, 0.27450982, 1, 1)
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 12
+shadow_color = Color(0.39215687, 0.0627451, 0.07058824, 0.46666667)
+
+[sub_resource type="Theme" id="Theme_65ioh"]
+default_font = ExtResource("2_0bsj8")
+
+[node name="MainTitle" type="Control" unique_id=1115321196]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c8ea4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=826936545]
+material = SubResource("ShaderMaterial_sx8sy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.80414593, 0.61571014, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1682397010]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.175
+anchor_right = 0.5
+anchor_bottom = 0.175
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "THIS IS JUST TOOOOO
+MUCH"
+label_settings = SubResource("LabelSettings_aia5s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=643272040]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_65ioh")
+theme_override_font_sizes/font_size = 26
+text = "Start Game"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

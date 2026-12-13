@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cieufw3tdg4w5"]
+
+[ext_resource type="Script" uid="uid://6a0bwav1iyxt" path="res://scripts/dilogue/2__dialogue.gd" id="1_pwa8p"]
+[ext_resource type="Shader" uid="uid://b522ba6djt11p" path="res://Resources/0__intro.tres" id="2_w5v7u"]
+[ext_resource type="FontFile" uid="uid://chegjvgiwq0fj" path="res://assets/moonhouse.ttf" id="3_2o5jy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ta1d"]
+shader = ExtResource("2_w5v7u")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ibamq"]
+font = ExtResource("3_2o5jy")
+font_size = 34
+
+[node name="Intro" type="Control" unique_id=15843347]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pwa8p")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=157125440]
+material = SubResource("ShaderMaterial_0ta1d")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9228095, 0.9256331, 0.26557255, 1)
+
+[node name="Text" type="Label" parent="." unique_id=494881855]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -498.0
+offset_top = -84.5
+offset_right = 498.0
+offset_bottom = 84.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "And again....  
+Your neighbor can't just make small noise....
+
+"
+label_settings = SubResource("LabelSettings_ibamq")
+horizontal_alignment = 1
+vertical_alignment = 1

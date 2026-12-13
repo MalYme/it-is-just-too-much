@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://cq50ogkvw02tu"]
+
+[ext_resource type="FontFile" uid="uid://chegjvgiwq0fj" path="res://assets/moonhouse.ttf" id="1_ho8mu"]
+
+[resource]
+default_font = ExtResource("1_ho8mu")

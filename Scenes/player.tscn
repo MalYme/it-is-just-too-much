@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cc7iinlt2un0"]
+
+[ext_resource type="Script" uid="uid://5rygvuwk5iw6" path="res://scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://btu3alg2ueqla" path="res://assets/player.png" id="2_x3wgy"]
+[ext_resource type="Script" uid="uid://cj1ijvwibyjxt" path="res://scripts/State/idle.gd" id="4_hqtel"]
+[ext_resource type="Script" uid="uid://b8en0h22iw7xh" path="res://scripts/State/walking.gd" id="4_sweqy"]
+[ext_resource type="Script" uid="uid://y1snawjfjlbr" path="res://scripts/State/falling.gd" id="5_sweqy"]
+[ext_resource type="Script" uid="uid://0n2b2aa0bqui" path="res://scripts/State/jumping.gd" id="6_2hs0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aia5s"]
+size = Vector2(72, 101)
+
+[node name="Player" type="CharacterBody2D" unique_id=1306306869 groups=["Player"]]
+script = ExtResource("1_onrkg")
+
+[node name="Label" type="Label" parent="." unique_id=1954004943]
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -126.0
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "test"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=838573343]
+position = Vector2(0, -51.5)
+shape = SubResource("RectangleShape2D_aia5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=817503297]
+position = Vector2(0.49999762, -55.999996)
+scale = Vector2(0.27307692, 0.23931624)
+texture = ExtResource("2_x3wgy")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1326766200]
+position_smoothing_speed = 8.0
+
+[node name="State" type="Node" parent="." unique_id=1159692674]
+
+[node name="Idle" type="Node" parent="State" unique_id=1377768939 groups=["State"]]
+script = ExtResource("4_hqtel")
+
+[node name="Walking" type="Node" parent="State" unique_id=2863213 groups=["State"]]
+script = ExtResource("4_sweqy")
+
+[node name="Falling" type="Node" parent="State" unique_id=1943407122 groups=["State"]]
+script = ExtResource("5_sweqy")
+
+[node name="Jumping" type="Node" parent="State" unique_id=1659105494 groups=["State"]]
+script = ExtResource("6_2hs0m")
+
+[node name="Timers" type="Node" parent="." unique_id=783996217]
+
+[node name="Timer" type="Timer" parent="Timers" unique_id=1207545547]
+wait_time = 0.1
+one_shot = true
