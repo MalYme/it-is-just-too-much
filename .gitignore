@@ -2,7 +2,7 @@
 .godot/
 .nomedia
 
-/assets/sprites/
+
 # Godot-specific ignores
 .import/
 export.cfg
